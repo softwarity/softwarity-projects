@@ -44,6 +44,8 @@
 - [Rail navigator](https://softwarity.github.io/rail-nav)
 - [loading indicator](https://softwarity.github.io/loading-indicator)
 - [Time picker](https://softwarity.github.io/timepicker)
+- [Carousel](https://softwarity.github.io/carousel)
+- [Scroll fields](https://softwarity.github.io/scroll-fields)
 - [store](https://softwarity.github.io/store)
 - [Livewire](https://softwarity.github.io/livewire)
 - [angular-i18n-cli](https://softwarity.github.io/angular-i18n-cli/)
