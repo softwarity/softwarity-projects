@@ -36,6 +36,7 @@
 
 ### Web Components
 - [Interactive code](https://softwarity.github.io/interactive-code)
+- [Resizable grid](https://softwarity.github.io/resizable)
 
 ### Angular
 - [Row actions](https://softwarity.github.io/row-actions)
