@@ -46,6 +46,7 @@
 - [Time picker](https://softwarity.github.io/timepicker)
 - [Carousel](https://softwarity.github.io/carousel)
 - [Scroll fields](https://softwarity.github.io/scroll-fields)
+- [Sliders](https://softwarity.github.io/sliders)
 - [store](https://softwarity.github.io/store)
 - [Livewire](https://softwarity.github.io/livewire)
 - [angular-i18n-cli](https://softwarity.github.io/angular-i18n-cli/)
