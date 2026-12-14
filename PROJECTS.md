@@ -32,6 +32,9 @@
 - [RBAC Granted](https://softwarity.github.io/granted)
 - [Livewire](https://softwarity.github.io/livewire)
 
+## Rust
+- [Livewire](https://softwarity.github.io/livewire)
+
 ## Frontend
 
 ### Web Components
