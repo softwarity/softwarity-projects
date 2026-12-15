@@ -90,12 +90,32 @@ function virtualMenuDataPlugin() {
   };
 }
 
+/**
+ * A `tap` command: a real touch tap at a point of the page, as a finger
+ * gives it (touch events, then the pointer and mouse events and the click
+ * the browser makes of them). The tests call it with executeServerCommand.
+ */
+function tapCommandPlugin() {
+  return {
+    name: 'tap-command',
+    async executeCommand({ command, payload, session }) {
+      if (command !== 'tap') {
+        return undefined;
+      }
+      const page = session.browser.getPage(session.id);
+      await page.touchscreen.tap(payload.x, payload.y);
+      return true;
+    },
+  };
+}
+
 export default {
   files: 'test/**/*.test.js',
   nodeResolve: true,
   plugins: [
     virtualMenuDataPlugin(),
     inlineCssPlugin(),
+    tapCommandPlugin(),
     esbuildPlugin({
       ts: true,
       target: 'es2020',
@@ -105,7 +125,11 @@ export default {
     }),
   ],
   browsers: [
-    playwrightLauncher({ product: 'chromium' }),
+    playwrightLauncher({
+      product: 'chromium',
+      // A touch screen as well as a mouse, for the tap command.
+      createBrowserContext: ({ browser }) => browser.newContext({ hasTouch: true }),
+    }),
   ],
   testFramework: {
     config: {

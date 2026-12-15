@@ -66,32 +66,58 @@ svg.icon {
   display: inline-block;
 }
 
-.menu-dropdown {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  min-width: 180px;
+/*
+ * The panels: the dropdown and the submenus. Closed, a panel is out of the
+ * layout (display: none), so that, wherever it would open, it never widens
+ * the page. Open, the component places it by script, inside the viewport.
+ */
+.menu-dropdown,
+.menu-submenu-content {
+  display: none;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 182px;
+  max-width: calc(100vw - 16px);
+  padding: 4px 0;
   background: var(--sp-bg);
   border: 1px solid var(--sp-border);
   border-radius: 8px;
   box-shadow: var(--sp-shadow);
-  z-index: 1000;
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
-  padding: 4px 0;
+  translate: var(--sp-shift);
+  pointer-events: none;
+  transition: opacity 0.15s ease, translate 0.15s ease;
+  transition: opacity 0.15s ease, translate 0.15s ease, display 0.15s allow-discrete;
 }
 
-.menu-container.open-left .menu-dropdown {
-  left: auto;
-  right: 0;
+.menu-dropdown:focus,
+.menu-submenu-content:focus {
+  outline: none;
 }
 
-.menu-dropdown.open {
+.menu-dropdown.open,
+.menu-submenu-content.open {
+  display: block;
   opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+  translate: none;
+  pointer-events: auto;
+}
+
+/* Where an opening panel slides from. */
+@starting-style {
+  .menu-dropdown.open,
+  .menu-submenu-content.open {
+    opacity: 0;
+    translate: var(--sp-shift);
+  }
+}
+
+.menu-dropdown {
+  --sp-shift: 0 -8px;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
 }
 
 /* Submenu */
@@ -104,14 +130,22 @@ svg.icon {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
   padding: 8px 12px;
+  border: 0;
+  background: none;
+  font: inherit;
   color: var(--sp-text);
+  text-align: start;
   cursor: pointer;
   user-select: none;
   transition: background-color 0.15s ease;
 }
 
-.menu-submenu-trigger:hover {
+.menu-submenu-trigger:hover,
+.menu-submenu-trigger[aria-expanded="true"] {
   background: var(--sp-bg-hover);
 }
 
@@ -121,45 +155,31 @@ svg.icon {
 }
 
 .menu-submenu-content {
+  --sp-shift: -8px 0;
   position: absolute;
   top: -4px;
   left: 100%;
-  min-width: 180px;
-  background: var(--sp-bg);
-  border: 1px solid var(--sp-border);
-  border-radius: 8px;
-  box-shadow: var(--sp-shadow);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-8px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
-  padding: 4px 0;
   z-index: 1001;
 }
 
-.menu-submenu:hover > .menu-submenu-content {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
+/* A submenu that opens to the left: its chevron points there. */
+.menu-submenu[data-side="left"] > .menu-submenu-content {
+  --sp-shift: 8px 0;
 }
 
-/* Open left mode */
-.menu-container.open-left .menu-submenu-content {
-  left: auto;
-  right: 100%;
-  transform: translateX(8px);
-}
-
-.menu-container.open-left .menu-submenu:hover > .menu-submenu-content {
-  transform: translateX(0);
-}
-
-.menu-container.open-left .menu-submenu-trigger {
+.menu-submenu[data-side="left"] > .menu-submenu-trigger {
   flex-direction: row-reverse;
 }
 
-.menu-container.open-left .menu-submenu-trigger .chevron {
+.menu-submenu[data-side="left"] > .menu-submenu-trigger .chevron {
   transform: rotate(180deg);
+}
+
+.menu-item:focus-visible,
+.menu-submenu-trigger:focus-visible {
+  outline: 2px solid var(--sp-accent);
+  outline-offset: -2px;
+  background: var(--sp-bg-hover);
 }
 
 /* Menu items */
@@ -173,7 +193,8 @@ svg.icon {
   transition: background-color 0.15s ease;
 }
 
-.menu-item:hover {
+.menu-item:hover,
+.menu-item:focus-visible {
   background: var(--sp-bg-hover);
   color: var(--sp-accent);
 }
@@ -183,13 +204,18 @@ svg.icon {
   color: var(--sp-text-muted);
 }
 
-.menu-item:hover .icon {
+.menu-item:hover .icon,
+.menu-item:focus-visible .icon {
   color: var(--sp-accent);
 }
 
 .menu-item-text {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   white-space: nowrap;
+  /* Only on a screen narrower than the menu. */
+  text-overflow: ellipsis;
 }
 
 .menu-separator {
@@ -232,4 +258,12 @@ svg.icon {
 
 .menu-sponsor .menu-item-text {
   flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-dropdown,
+  .menu-submenu-content,
+  .menu-button .icon {
+    transition: none;
+  }
 }
