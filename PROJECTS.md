@@ -35,6 +35,7 @@
 ## Rust
 - [Livewire](https://softwarity.github.io/livewire)
 - [XPath](https://softwarity.github.io/xpath)
+- [JSONPath (RFC 9535)](https://softwarity.github.io/rfc9535)
 
 ## Frontend
 
