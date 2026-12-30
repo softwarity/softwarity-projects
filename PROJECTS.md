@@ -39,6 +39,9 @@
 
 ## Frontend
 
+### CSS
+- [Granted](https://softwarity.github.io/granted)
+
 ### Web Components
 - [Interactive code](https://softwarity.github.io/interactive-code)
 - [Resizable grid](https://softwarity.github.io/resizable)
