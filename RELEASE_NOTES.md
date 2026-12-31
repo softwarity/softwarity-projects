@@ -2,6 +2,10 @@
 
 ## NEXT RELEASE
 
+---
+
+## 1.0.44
+
 ### Changes
 
 - **Xliff translator leaves the menu**: the service is being shut down.
