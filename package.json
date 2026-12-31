@@ -28,7 +28,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/softwarity/projects.git"
+    "url": "git+https://github.com/softwarity/softwarity-projects.git"
   },
   "keywords": [
     "web-component",
@@ -40,9 +40,9 @@
   "author": "Softwarity",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/softwarity/projects/issues"
+    "url": "https://github.com/softwarity/softwarity-projects/issues"
   },
-  "homepage": "https://github.com/softwarity/projects#readme",
+  "homepage": "https://github.com/softwarity/softwarity-projects#readme",
   "devDependencies": {
     "@esm-bundle/chai": "^4.3.4-fix.0",
     "@open-wc/testing": "^5.0.0",
