@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { readFileSync } from 'fs';
-import { minifyHTMLLiterals } from 'minify-literals';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
@@ -129,28 +128,8 @@ function markdownMenuPlugin() {
   };
 }
 
-/**
- * Plugin to minify template literals
- */
-function minifyLiteralsPlugin() {
-  return {
-    name: 'minify-literals',
-    async transform(code, id) {
-      if ((id.endsWith('.js') || id.endsWith('.ts')) && code.includes('`')) {
-        try {
-          const result = await minifyHTMLLiterals(code, { fileName: id });
-          return result ? { code: result.code, map: result.map } : null;
-        } catch {
-          return null;
-        }
-      }
-      return null;
-    }
-  };
-}
-
 export default defineConfig({
-  plugins: [markdownMenuPlugin(), minifyLiteralsPlugin()],
+  plugins: [markdownMenuPlugin()],
   define: {
     __VERSION__: JSON.stringify(pkg.version)
   },
